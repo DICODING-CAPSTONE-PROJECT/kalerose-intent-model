@@ -1,0 +1,6 @@
+scikit-learn==1.6.1
+tensorflow==2.21.0
+keras==3.13.2
+pandas
+numpy
+joblib
