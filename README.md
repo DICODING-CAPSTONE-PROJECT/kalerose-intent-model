@@ -55,7 +55,7 @@ Setiap kalimat dibersihkan dengan fungsi `bersihkan` sebelum masuk ke model:
 2. Tanda baca dan emoji dibuang, yang tersisa hanya huruf, angka, dan spasi.
 3. Huruf yang berulang tiga kali atau lebih dijadikan satu ("makasiii" menjadi "makasi").
 4. Singkatan diganti dengan kata aslinya memakai kamus berisi 19 kata
-   ("yg" menjadi "yang", "brp" menjadi "berapa").
+   ("yg" menjadi "yang", "brp" menjadi "berapa"). [CEK: pastikan jumlahnya sama dengan kamus di notebook]
 
 Kamus singkatan disusun hanya dari data latih, tanpa melihat data uji.
 
