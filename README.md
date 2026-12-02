@@ -157,7 +157,7 @@ dibuang, jumlahnya turun menjadi 2, dan macro-F1 naik dari 0,846 menjadi 0,885.
 ## 8. Cara menjalankan ulang
 
 1. Buka `notebooks/01_intent_training.ipynb` di Google Colab.
-2. Notebook membaca data dari Google Drive, di folder `/content/drive/MyDrive/capstone-intent/data/`. Unggah dua file dari folder `data/` repo ini ke folder tersebut, atau ubah path di sel pertama.]
+2. Notebook membaca data dari Google Drive, di folder `/content/drive/MyDrive/capstone-intent/data/`. Unggah dua file dari folder `data/` repo ini ke folder tersebut, atau ubah path di sel pertama.
 3. Jalankan semua sel secara berurutan (Runtime > Run all).
 4. Notebook menghasilkan tiga file: `intent_tfidf_logreg.joblib`, `intent_keras_mlp.keras`, dan `label_map.json`.
 
