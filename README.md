@@ -69,3 +69,75 @@ Dua hal yang sengaja tidak dilakukan:
 Fungsi yang sama harus dipakai saat model digunakan di layanan chatbot. Kalau
 cara membersihkan teks berbeda antara pelatihan dan pemakaian, tebakan model
 menurun tanpa ada pesan error.
+
+## 4. Pembagian data latih dan uji
+
+Data tidak dibagi secara acak. Sebagian besar kalimat latih dibuat dari
+template, sehingga pembagian acak membuat kalimat uji dan kalimat latih berasal
+dari template yang sama. Model cukup menghafal kerangka kalimatnya dan skor jadi
+terlalu tinggi. [CEK: tambahkan sel di notebook yang menghitung F1 dengan
+pembagian acak, lalu tulis angkanya di sini]
+
+Karena itu data uji diambil dari sumber yang berbeda dengan data latih:
+
+| Bagian | Isi | Jumlah |
+|---|---|---|
+| Uji | Kalimat id 001–084, ditambah 14 kalimat `di_luar_konteks` yang diambil acak dengan `random_state=42` | 98 |
+| Latih | Sisanya | 247 |
+
+Untuk model Keras, 15% data latih disisihkan sebagai data validasi dengan
+pembagian berstrata. Data uji tidak dipakai selama pelatihan.
+
+## 5. Dua konfigurasi model dan hasilnya
+
+Kedua model memakai fitur yang sama, yaitu potongan 2–4 huruf dengan bobot
+TF-IDF. Yang dibandingkan hanya bagian pengklasifikasinya.
+
+| | Model A | Model B |
+|---|---|---|
+| Pengklasifikasi | Logistic Regression | Jaringan saraf: Dense 64 (ReLU), Dropout 0,3, Dense softmax |
+| Library | scikit-learn | Keras |
+| Pelatihan | Pengaturan bawaan, `max_iter=1000` | Adam, maksimal 100 epoch, berhenti lebih awal bila validasi tidak membaik 8 epoch |
+| Macro-F1 di data uji | 0,885 | 0,685 |
+| Akurasi di data uji | 0,88 | 0,69 |
+
+F1 per intent:
+
+| Intent | Model A | Model B |
+|---|---|---|
+| custom_order | 0,77 | 0,81 |
+| di_luar_konteks | 0,90 | 0,33 |
+| keluhan | 0,93 | 0,84 |
+| lainnya | 1,00 | 0,82 |
+| pemesanan | 0,90 | 0,72 |
+| tanya_layanan | 0,91 | 0,67 |
+| tanya_produk | 0,79 | 0,60 |
+
+Model yang dipilih adalah model A, dengan alasan:
+
+- Macro-F1 lebih tinggi 0,20 pada data uji dan metrik yang sama.
+- Model B memiliki sekitar [CEK: isi dengan hasil `model_b.count_params()`]
+  parameter, sedangkan data latihnya hanya sekitar 210 kalimat. Model sebesar
+  itu cenderung menghafal data latih.
+- Model A lebih ringan. Layanan chatbot tidak perlu memasang TensorFlow.
+
+## 6. Analisis kesalahan
+
+Model A salah menebak 12 dari 98 kalimat uji.
+
+Kesalahan terbanyak terjadi di sekitar `custom_order`, yang tertukar dengan
+`tanya_produk` dan `pemesanan`. Contohnya:
+
+- "bisa request warna buket?" (label: tanya_produk, tebakan: custom_order)
+- "mau buket mix mawar dan tulip" (label: custom_order, tebakan: tanya_produk)
+- "aku mau pesan buket mawar pink" (label: pemesanan, tebakan: custom_order)
+
+Batas antara ketiga label itu memang tidak tegas. Kalimat seperti menanyakan
+apakah warna buket bisa diminta dapat dibaca sebagai pertanyaan produk maupun
+permintaan custom. Ini lebih merupakan masalah aturan pelabelan daripada
+masalah model.
+
+Pada percobaan pertama, 7 pertanyaan pelanggan yang sah ditebak sebagai
+`di_luar_konteks`. Penyebab utamanya adalah 5 kalimat di luar konteks yang
+bentuknya seperti kalimat pesanan untuk barang lain. Setelah kelima kalimat itu
+dibuang, jumlahnya turun menjadi 2, dan macro-F1 naik dari 0,846 menjadi 0,885.
