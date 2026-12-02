@@ -141,3 +141,24 @@ Pada percobaan pertama, 7 pertanyaan pelanggan yang sah ditebak sebagai
 `di_luar_konteks`. Penyebab utamanya adalah 5 kalimat di luar konteks yang
 bentuknya seperti kalimat pesanan untuk barang lain. Setelah kelima kalimat itu
 dibuang, jumlahnya turun menjadi 2, dan macro-F1 naik dari 0,846 menjadi 0,885.
+
+## 7. Keterbatasan
+
+- **Data kecil.** Total 345 kalimat: 247 untuk latih dan 98 untuk uji. Angka F1 dari 98 kalimat mudah bergeser kalau datanya ditambah.
+- **Sebagian besar data latih berasal dari template.** Beberapa kalimat hasil template tidak wajar secara bahasa, sehingga model belum tentu mengenali variasi kalimat pelanggan asli.
+- **Kelas `di_luar_konteks` berisi kalimat sintetis** yang dibuat dengan bantuan LLM dan belum selesai ditinjau manusia.
+- **Data uji tidak sepenuhnya bersih.** Lima kalimat dikeluarkan dari kelas `di_luar_konteks` setelah kesalahan pada data uji dilihat. Angka 0,885 perlu dikonfirmasi dengan kalimat uji baru yang belum pernah dipakai.
+- **Model B hanya dilatih dengan satu seed.** Selisih terhadap Model A cukup besar, tetapi angka persisnya bisa berubah pada seed lain.
+- **`custom_order` dan `tanya_produk` masih sering tertukar** (F1 0,77 dan 0,79), karena kalimatnya memang mirip.
+- **Di layanan, model tidak bekerja sendirian.** Pesan diperiksa aturan regex lebih dulu, baru diteruskan ke model. Porsi pesan yang dijawab regex dan yang dijawab model belum diukur.
+- **Nama label model berbeda dengan label di layanan**, sehingga hasil prediksi dipetakan lebih dulu sebelum dipakai.
+- **Kolom `source` di dataset belum akurat.** Semua baris tertulis `manual`, padahal sebagian berasal dari template.
+
+## 8. Cara menjalankan ulang
+
+1. Buka `notebooks/01_intent_training.ipynb` di Google Colab.
+2. Notebook membaca data dari Google Drive, di folder `/content/drive/MyDrive/capstone-intent/data/`. Unggah dua file dari folder `data/` repo ini ke folder tersebut, atau ubah path di sel pertama.]
+3. Jalankan semua sel secara berurutan (Runtime > Run all).
+4. Notebook menghasilkan tiga file: `intent_tfidf_logreg.joblib`, `intent_keras_mlp.keras`, dan `label_map.json`.
+
+Versi yang dipakai saat pelatihan: scikit-learn 1.6.1, TensorFlow 2.21.0, Keras 3.13.2 (lihat `requirements.txt`). Hasil Model A seharusnya sama persis. Hasil Model B bisa sedikit berbeda antar-run.
