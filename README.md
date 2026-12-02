@@ -183,7 +183,7 @@ Akses diberikan ke `capstone@student.devacademy.id`. Salinan Model A dan `label_
 ## 10. Penggunaan AI
 - Alat yang dipakai: Claude, sebagai asisten selama pengerjaan.
 - Data: kalimat kelas di_luar_konteks dibuat dengan bantuan AI. Di dataset kalimat itu ditandai sintetis_llm dan belum selesai ditinjau manusia.
-- Notebook: kode tiap sel disusun dengan bantuan AI dan checking manual agar sesuai konteks, lalu kamu dijalankan sendiri di Colab. Saya sendiri yang mengisi kamus singkatan dan memeriksa daftar kesalahan model.
+- Notebook: kode tiap sel disusun dengan bantuan AI dan checking manual agar sesuai konteks, lalu saya dijalankan sendiri di Colab. Saya sendiri yang mengisi kamus singkatan dan memeriksa daftar kesalahan model.
 - README: draf teksnya dibantu AI, lalu saya periksa dan sesuaikan. Angka-angkanya berasal dari sesuai hasil notebook.
 - Yang tidak dilakukan: AI tidak dipakai sebagai model utama, tidak ada AutoML, dan model dilatih sendiri dari data tim.
 - Data pelanggan: tidak ada data pribadi pelanggan Kalerose yang dimasukkan ke AI.
