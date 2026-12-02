@@ -165,3 +165,25 @@ dibuang, jumlahnya turun menjadi 2, dan macro-F1 naik dari 0,846 menjadi 0,885.
 4. Notebook menghasilkan tiga file: `intent_tfidf_logreg.joblib`, `intent_keras_mlp.keras`, dan `label_map.json`.
 
 Versi yang dipakai saat pelatihan: scikit-learn 1.6.1, TensorFlow 2.21.0, Keras 3.13.2 (lihat `requirements.txt`). Hasil Model A seharusnya sama persis. Hasil Model B bisa sedikit berbeda antar-run.
+
+## 9. File model
+
+File model hasil pelatihan disimpan di Google Drive:
+
+https://drive.google.com/drive/folders/1BzrFQgdufLYT6HWVctq-IwfPxE_H0sgB?usp=sharing
+
+Isi folder yang terkait model:
+
+- `intent_tfidf_logreg.joblib`: Model A, yang dipakai di layanan
+- `intent_keras_mlp.keras`: Model B, hanya sebagai pembanding
+- `label_map.json`: urutan label
+
+Akses diberikan ke `capstone@student.devacademy.id`. Salinan Model A dan `label_map.json` juga ada di repo `ai-chatbot`, folder `models/intent/`.
+
+## 10. Penggunaan AI
+- Alat yang dipakai: Claude, sebagai asisten selama pengerjaan.
+- Data: kalimat kelas di_luar_konteks dibuat dengan bantuan AI. Di dataset kalimat itu ditandai sintetis_llm dan belum selesai ditinjau manusia.
+- Notebook: kode tiap sel disusun dengan bantuan AI dan checking manual agar sesuai konteks, lalu kamu dijalankan sendiri di Colab. Saya sendiri yang mengisi kamus singkatan dan memeriksa daftar kesalahan model.
+- README: draf teksnya dibantu AI, lalu saya periksa dan sesuaikan. Angka-angkanya berasal dari sesuai hasil notebook.
+- Yang tidak dilakukan: AI tidak dipakai sebagai model utama, tidak ada AutoML, dan model dilatih sendiri dari data tim.
+- Data pelanggan: tidak ada data pribadi pelanggan Kalerose yang dimasukkan ke AI.
