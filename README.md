@@ -23,7 +23,7 @@ karena tim belum memiliki izin dari pemilik usaha untuk data tersebut.
 
 | File | Jumlah | Pembuat | Cara dibuat |
 |---|---|---|---|
-| `data/intent_dataset_300.csv` | 300 kalimat | Tim Data Science | [CEK: konfirmasi ke Fio, baris mana yang ditulis tangan dan mana yang dari template] |
+| `data/intent_dataset_300.csv` | 300 kalimat | Tim Data Science | Disusun dengan template dan bantuan AI, bukan dari chat pelanggan asli. Id 001–084 dibuat lebih dulu dan disetujui Nathan, id 085–300 mengikuti pola template. |
 | `data/intent_di_luar_konteks_draft.csv` | 50 kalimat | AI Engineer, dengan bantuan AI | Draf dibuat dengan bantuan Claude, diberi label `sintetis_llm` di kolom `source` |
 
 Dari 50 kalimat di luar konteks, 5 kalimat (id 341–345) tidak dipakai. Kelimanya
@@ -78,7 +78,7 @@ dari template yang sama. Model cukup menghafal kerangka kalimatnya dan skor jadi
 terlalu tinggi. Sebagai pembanding, Model A dengan pembagian acak (98 kalimat uji, diulang
 dengan 5 seed) mencapai macro-F1 rata-rata 0,956, dengan rentang 0,948 sampai
 0,967. Dengan pembagian berdasarkan asal data, skornya 0,885. Selisih sekitar
-0,07 itu adalah bagian skor yang datang dari kemiripan template, bukan dari
+0,07 itu kemungkinan besar bagian skor yang datang dari kemiripan template, bukan dari
 kemampuan mengenali kalimat baru.
 
 Karena itu data uji diambil dari sumber yang berbeda dengan data latih:
@@ -148,14 +148,14 @@ dibuang, jumlahnya turun menjadi 2, dan macro-F1 naik dari 0,846 menjadi 0,885.
 ## 7. Keterbatasan
 
 - **Data kecil.** Total 345 kalimat: 247 untuk latih dan 98 untuk uji. Angka F1 dari 98 kalimat mudah bergeser kalau datanya ditambah.
-- **Sebagian besar data latih berasal dari template.** Beberapa kalimat hasil template tidak wajar secara bahasa, sehingga model belum tentu mengenali variasi kalimat pelanggan asli.
+- **Seluruh data buatan, bukan chat pelanggan asli.** Ke-300 kalimat dari tim Data Science disusun dengan template dan bantuan AI, ditambah kalimat `di_luar_konteks` yang sintetis. Skor 0,885 mengukur kemampuan mengenali kalimat buatan itu, dan belum tentu sama pada pesan pelanggan Kalerose yang sebenarnya. Sebagian kalimat hasil template juga tidak wajar secara bahasa.
 - **Kelas `di_luar_konteks` berisi kalimat sintetis** yang dibuat dengan bantuan LLM dan belum selesai ditinjau manusia.
 - **Data uji tidak sepenuhnya bersih.** Lima kalimat dikeluarkan dari kelas `di_luar_konteks` setelah kesalahan pada data uji dilihat. Angka 0,885 perlu dikonfirmasi dengan kalimat uji baru yang belum pernah dipakai.
 - **Model B hanya dilatih dengan satu seed.** Selisih terhadap Model A cukup besar, tetapi angka persisnya bisa berubah pada seed lain.
 - **`custom_order` dan `tanya_produk` masih sering tertukar** (F1 0,77 dan 0,79), karena kalimatnya memang mirip.
 - **Di layanan, model tidak bekerja sendirian.** Pesan diperiksa aturan regex lebih dulu, baru diteruskan ke model. Porsi pesan yang dijawab regex dan yang dijawab model belum diukur.
 - **Nama label model berbeda dengan label di layanan**, sehingga hasil prediksi dipetakan lebih dulu sebelum dipakai.
-- **Kolom `source` di dataset belum akurat.** Semua baris tertulis `manual`, padahal sebagian berasal dari template.
+- **Kolom `source` di dataset belum akurat.** Semua baris tertulis `manual`, padahal id 085–300 berasal dari template. Perbaikan sudah diminta ke tim Data Science dan belum masuk ke salinan di repo ini.
 
 ## 8. Cara menjalankan ulang
 
@@ -182,8 +182,8 @@ Akses diberikan ke `capstone@student.devacademy.id`. Salinan Model A dan `label_
 
 ## 10. Penggunaan AI
 - Alat yang dipakai: Claude, sebagai asisten selama pengerjaan.
-- Data: kalimat kelas di_luar_konteks dibuat dengan bantuan AI. Di dataset kalimat itu ditandai sintetis_llm dan belum selesai ditinjau manusia.
-- Notebook: kode tiap sel disusun dengan bantuan AI dan checking manual agar sesuai konteks, lalu saya dijalankan sendiri di Colab. Saya sendiri yang mengisi kamus singkatan dan memeriksa daftar kesalahan model.
+- Data: ke-300 kalimat di `intent_dataset_300.csv` disusun tim Data Science dengan template dan bantuan AI. Kalimat kelas `di_luar_konteks` juga dibuat dengan bantuan AI. Di dataset kalimat itu ditandai `sintetis_llm` dan belum selesai ditinjau manusia.
+- Notebook: kode tiap sel disusun dengan bantuan AI dan checking manual agar sesuai konteks, lalu saya jalankan sendiri di Colab. Saya sendiri yang mengisi kamus singkatan dan memeriksa daftar kesalahan model.
 - README: draf teksnya dibantu AI, lalu saya periksa dan sesuaikan. Angka-angkanya berasal dari hasil notebook.
 - Yang tidak dilakukan: AI tidak dipakai sebagai model utama, tidak ada AutoML, dan model dilatih sendiri dari data tim.
 - Data pelanggan: tidak ada data pribadi pelanggan Kalerose yang dimasukkan ke AI.
