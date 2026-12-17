@@ -150,10 +150,10 @@ dibuang, jumlahnya turun menjadi 2, dan macro-F1 naik dari 0,846 menjadi 0,885.
 - **Data kecil.** Total 345 kalimat: 247 untuk latih dan 98 untuk uji. Angka F1 dari 98 kalimat mudah bergeser kalau datanya ditambah.
 - **Seluruh data buatan, bukan chat pelanggan asli.** Ke-300 kalimat dari tim Data Science disusun dengan template dan bantuan AI, ditambah kalimat `di_luar_konteks` yang sintetis. Skor 0,885 mengukur kemampuan mengenali kalimat buatan itu, dan belum tentu sama pada pesan pelanggan Kalerose yang sebenarnya. Sebagian kalimat hasil template juga tidak wajar secara bahasa.
 - **Kelas `di_luar_konteks` berisi kalimat sintetis** yang dibuat dengan bantuan LLM dan belum selesai ditinjau manusia.
-- **Data uji tidak sepenuhnya bersih.** Lima kalimat dikeluarkan dari kelas `di_luar_konteks` setelah kesalahan pada data uji dilihat. Angka 0,885 perlu dikonfirmasi dengan kalimat uji baru yang belum pernah dipakai.
+- **Data uji tidak sepenuhnya bersih.** Lima kalimat dikeluarkan dari kelas `di_luar_konteks` setelah kesalahan pada data uji dilihat. Angka 0,885 sudah dikonfirmasi ulang pada uji eksternal 5 Desember 2026. Hasilnya: akurasi 0,567 dan macro-F1 0,629, dibandingkan internal 0,88 dan 0,885. Uji eksternal hanya memuat 6 kelas in-scope.
 - **Model B hanya dilatih dengan satu seed.** Selisih terhadap Model A cukup besar, tetapi angka persisnya bisa berubah pada seed lain.
 - **`custom_order` dan `tanya_produk` masih sering tertukar** (F1 0,77 dan 0,79), karena kalimatnya memang mirip.
-- **Di layanan, model tidak bekerja sendirian.** Pesan diperiksa aturan regex lebih dulu, baru diteruskan ke model. Porsi pesan yang dijawab regex dan yang dijawab model belum diukur.
+- **Di layanan, model tidak bekerja sendirian.** Pesan diperiksa aturan regex lebih dulu, baru diteruskan ke model. Porsi regex 19 dari 60 dan model 41 dari 60 in-scope dijawab pada uji eksternal 5 Desember 2026. Uji itu memakai kalimat buatan AI dari Tim Data Science, bukan chat pelanggan asli.
 - **Nama label model berbeda dengan label di layanan**, sehingga hasil prediksi dipetakan lebih dulu sebelum dipakai.
 - **Kolom `source` di dataset belum akurat.** Semua baris tertulis `manual`, padahal id 085–300 berasal dari template. Perbaikan sudah diminta ke tim Data Science dan belum masuk ke salinan di repo ini.
 
@@ -184,6 +184,6 @@ Akses diberikan ke `capstone@student.devacademy.id`. Salinan Model A dan `label_
 - Alat yang dipakai: Claude, sebagai asisten selama pengerjaan.
 - Data: ke-300 kalimat di `intent_dataset_300.csv` disusun tim Data Science dengan template dan bantuan AI. Kalimat kelas `di_luar_konteks` juga dibuat dengan bantuan AI. Di dataset kalimat itu ditandai `sintetis_llm` dan belum selesai ditinjau manusia.
 - Notebook: kode tiap sel disusun dengan bantuan AI dan checking manual agar sesuai konteks, lalu saya jalankan sendiri di Colab. Saya sendiri yang mengisi kamus singkatan dan memeriksa daftar kesalahan model.
-- README: draf teksnya dibantu AI, lalu saya periksa dan sesuaikan. Angka-angkanya berasal dari hasil notebook.
+- README: draf teksnya dibantu AI, lalu saya periksa dan sesuaikan. Angka pelatihan dan uji internal berasal dari hasil notebook, sedangkan angka uji eksternal berasal dari skrip evaluasi terpisah yang saya jalankan sendiri di laptop, di luar notebook..
 - Yang tidak dilakukan: AI tidak dipakai sebagai model utama, tidak ada AutoML, dan model dilatih sendiri dari data tim.
 - Data pelanggan: tidak ada data pribadi pelanggan Kalerose yang dimasukkan ke AI.
